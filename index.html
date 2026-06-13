@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Biblioteca v1.0</title>
+    <style>
+        /* Design System Simples e Intuitivo (Clean & Modern) */
+        :root {
+            --primary: #2b6cb0;
+            --primary-hover: #2c5282;
+            --bg: #f7fafc;
+            --surface: #ffffff;
+            --text: #2d3748;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        h1, h2 { margin: 0 0 0.5rem 0; color: #1a202c; }
+
+        .card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        /* Formulários Escaláveis */
+        .form-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .input-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        input, select {
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.2);
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .btn:hover { background-color: var(--primary-hover); }
+        .btn-secondary { background-color: #4a5568; }
+        .btn-secondary:hover { background-color: #2d3748; }
+
+        /* Filtros de Relatório */
+        .report-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-end;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Tabela de Dados */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #edf2f7;
+            font-weight: 600;
+        }
+
+        tr:hover { background-color: #f8fafc; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Biblioteca Central</h1>
+            <p>Gerenciamento de acervo, listagens e relatórios.</p>
+        </header>
+
+        <main>
+            <section class="card">
+                <h2>Novo Livro</h2>
+                <form action="#" method="POST" id="formCadastro">
+                    <div class="form-group">
+                        <div class="input-field">
+                            <label for="titulo">Título</label>
+                            <input type="text" id="titulo" name="titulo" required placeholder="Ex: Dom Casmurro">
+                        </div>
+                        <div class="input-field">
+                            <label for="autor">Autor</label>
+                            <input type="text" id="autor" name="autor" required placeholder="Ex: Machado de Assis">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-field">
+                            <label for="editora">Editora</label>
+                            <input type="text" id="editora" name="editora" required placeholder="Ex: Nova Fronteira">
+                        </div>
+                        <div class="input-field">
+                            <label for="genero">Gênero</label>
+                            <select id="genero" name="genero" required>
+                                <option value="">Selecione...</option>
+                                <option value="Romance">Romance</option>
+                                <option value="Ficção Científica">Ficção Científica</option>
+                                <option value="Biografia">Biografia</option>
+                                <option value="História">História</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+                        </div>
+                        <div class="input-field">
+                            <label for="data_cadastro">Data de Cadastro</label>
+                            <input type="date" id="data_cadastro" name="data_cadastro" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn">Salvar Livro</button>
+                </form>
+            </section>
+
+            <section class="card">
+                <h2>Relatórios e Acervo</h2>
+                
+                <form method="GET" action="#" class="report-filters" id="formFiltros">
+                    <div class="input-field">
+                        <label for="filtro_genero">Filtrar por Gênero</label>
+                        <select id="filtro_genero" name="filtro_genero">
+                            <option value="TODOS">Todos os Gêneros</option>
+                            <option value="Romance">Romance</option>
+                            <option value="Ficção Científica">Ficção Científica</option>
+                            <option value="Biografia">Biografia</option>
+                            <option value="História">História</option>
+                        </select>
+                    </div>
+
+                    <div class="input-field">
+                        <label for="data_inicio">De (Data)</label>
+                        <input type="date" id="data_inicio" name="data_inicio">
+                    </div>
+
+                    <div class="input-field">
+                        <label for="data_fim">Até (Data)</label>
+                        <input type="date" id="data_fim" name="data_fim">
+                    </div>
+
+                    <button type="submit" class="btn btn-secondary">Gerar Relatório</button>
+                </form>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Título</th>
+                                <th>Autor</th>
+                                <th>Editora</th>
+                                <th>Gênero</th>
+                                <th>Data Cadastro</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaLivros">
+                            <tr>
+                                <td>1</td>
+                                <td>O Hobbit</td>
+                                <td>J.R.R. Tolkien</td>
+                                <td>HarperCollins</td>
+                                <td>Ficção Científica</td>
+                                <td>12/06/2026</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Memórias Póstumas</td>
+                                <td>Machado de Assis</td>
+                                <td>Principis</td>
+                                <td>Romance</td>
+                                <td>13/06/2026</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Boa prática: Definir a data de hoje como padrão no campo de cadastro
+        document.getElementById('data_cadastro').valueAsDate = new Date();
+    </script>
+</body>
+</html>
